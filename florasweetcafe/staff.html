@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Flora Sweet Café 🌸 | Staff</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Garamond&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'flora-pink': '#FFC0CB',
+            'flora-green': '#A9E4A1',
+            'flora-bg': '#FFF5F8',
+            'flora-text': '#4B5563',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Garamond', 'serif'],
+          },
+          boxShadow: {
+            'petal': '0 4px 12px rgba(255, 192, 203, 0.4)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF5F8;
+      color: #4B5563;
+    }
+    .nav-link {
+      transition: all 0.2s;
+    }
+    .nav-link:hover {
+      color: #FF69B4;
+      transform: translateY(-2px);
+    }
+    .page-content {
+      min-height: calc(100vh - 128px);
+    }
+  </style>
+</head>
+<body class="selection:bg-flora-pink selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-white/90 sticky top-0 z-10 shadow-lg backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <span class="text-3xl">🌸</span>
+        <h1 class="text-2xl font-display font-bold text-pink-600 tracking-wider">Flora Sweet Café</h1>
+      </div>
+      <nav class="flex space-x-6 sm:space-x-8 text-lg font-medium">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-pink-600">Home</a>
+        <a href="about.html" class="nav-link text-gray-700 hover:text-pink-600">About</a>
+        <a href="staff.html" class="nav-link text-pink-600 font-bold">Staff</a>
+        <a href="links.html" class="nav-link text-gray-700 hover:text-pink-600">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 page-content">
+    <section class="bg-white p-8 rounded-xl shadow-petal max-w-5xl mx-auto">
+      <h2 class="text-4xl font-display font-bold text-pink-600 mb-6 border-b pb-3 border-flora-pink text-center">
+        Meet Our Lovely Staff
+      </h2>
+      <p class="text-lg leading-relaxed mb-10 text-center text-gray-600">
+        These are the amazing team members who make Flora Sweet Café a magical place! 🌸
+      </p>
+
+      <!-- Dynamic staff list -->
+      <div id="staff-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+      <!-- Loading indicator -->
+      <div id="loading" class="text-center mt-8 text-pink-500 font-semibold">
+        Loading staff list from Discord...
+      </div>
+
+      <!-- Error message -->
+      <div id="error" class="text-center mt-8 text-red-500 font-semibold hidden">
+        Could not load staff list. Please check the Netlify function.
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/90 border-t border-gray-100 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+      <p>&copy; <span id="year"></span> Flora Sweet Café | Bloom with Joy!</p>
+      <div class="mt-2 flex justify-center space-x-4">
+        <span class="text-flora-text">Discord: aPNa9eZMdC</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    async function fetchStaff() {
+      const staffList = document.getElementById('staff-list');
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+
+      loading.classList.remove('hidden');
+      error.classList.add('hidden');
+      staffList.innerHTML = '';
+
+      try {
+        const res = await fetch('/.netlify/functions/get-discord-staff');
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+
+        const staff = await res.json();
+        loading.classList.add('hidden');
+
+        if (!staff || staff.length === 0) {
+          staffList.innerHTML = '<p class="col-span-full text-center text-gray-500">No staff members currently listed.</p>';
+          return;
+        }
+
+        staff.forEach(member => {
+          const card = document.createElement('div');
+          card.className = 'bg-flora-bg border border-pink-200 p-6 rounded-xl text-center shadow-md hover:shadow-petal transition duration-300';
+          card.innerHTML = `
+            <img src="${member.avatarUrl || 'https://placehold.co/100x100/FFC0CB/fff?text=🌸'}"
+                 alt="${member.username}" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-flora-pink object-cover">
+            <h3 class="text-xl font-bold text-flora-text">${member.username}</h3>
+            <p class="text-sm text-gray-500 mt-1">${(member.roles || []).join(', ')}</p>
+            <a href="https://discord.com/users/${member.userId}" target="_blank"
+               class="text-pink-600 hover:text-pink-700 mt-3 inline-block text-sm font-medium">Message on Discord</a>
+          `;
+          staffList.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Error fetching staff:', err);
+        loading.classList.add('hidden');
+        error.classList.remove('hidden');
+      }
+    }
+
+    fetchStaff();
+  </script>
+</body>
+</html>

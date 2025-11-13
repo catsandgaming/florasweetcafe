@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Flora Sweet Café 🌸 | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flora-pink': '#FFC0CB', // Light pink for accent
+                        'flora-green': '#A9E4A1', // Soft green for secondary accent
+                        'flora-bg': '#FFF5F8', // Very light pink background
+                        'flora-text': '#4B5563', // Dark text for readability
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Garamond', 'serif'], // A fancier font for titles
+                    },
+                    boxShadow: {
+                        'petal': '0 4px 12px rgba(255, 192, 203, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.flora-bg');
+            color: theme('colors.flora-text');
+        }
+        .nav-link {
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            color: theme('colors.flora-pink');
+            transform: translateY(-2px);
+            text-shadow: 0 1px 4px theme('colors.flora-pink');
+        }
+        .page-content {
+            /* Ensures footer stays at the bottom on short pages */
+            min-height: calc(100vh - 128px); 
+        }
+    </style>
+</head>
+<body class="selection:bg-flora-pink selection:text-white">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 sticky top-0 z-10 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl">🌸</span>
+                <h1 class="text-2xl font-display font-bold text-pink-600 tracking-wider">
+                    Flora Sweet Café
+                </h1>
+            </div>
+            <nav class="flex space-x-6 sm:space-x-8 text-lg font-medium">
+                <a href="index.html" class="nav-link text-pink-600 font-bold">Home</a>
+                <a href="about.html" class="nav-link text-gray-700 hover:text-pink-600">About</a>
+                <a href="staff.html" class="nav-link text-gray-700 hover:text-pink-600">Staff</a>
+                <a href="links.html" class="nav-link text-gray-700 hover:text-pink-600">Links</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Home -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 page-content">
+        <section class="text-center py-16 bg-white rounded-xl shadow-petal">
+            <h2 class="text-5xl font-display font-extrabold text-pink-600 mb-4">
+                🌸 Welcome to Flora Sweet Café! 🌸
+            </h2>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600 mb-8">
+                Step into a cozy world of flowers, friendship, and fun! Work together to serve delicious treats, decorate your café with beautiful blossoms, and make every guest feel special.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="links.html" class="px-8 py-3 text-lg font-semibold bg-pink-500 text-white rounded-full shadow-lg hover:bg-pink-600 transition duration-300 transform hover:scale-105">
+                    Visit the Café Today!
+                </a>
+                <a href="staff.html" class="px-8 py-3 text-lg font-semibold bg-green-100 text-green-700 rounded-full shadow-lg hover:bg-green-200 transition duration-300 transform hover:scale-105">
+                    Meet the Team
+                </a>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="p-6 bg-pink-50 rounded-lg shadow-inner">
+                    <span class="text-4xl block mb-2">🍰</span>
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">Delicious Treats</h3>
+                    <p class="text-sm">Serve up tasty drinks and desserts in a beautiful, blossoming environment.</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-lg shadow-inner">
+                    <span class="text-4xl block mb-2">💬</span>
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">Friendship & Roleplay</h3>
+                    <p class="text-sm">Meet new friends, chat, and enjoy the peaceful café experience.</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-lg shadow-inner">
+                    <span class="text-4xl block mb-2">🌷</span>
+                    <h3 class="text-xl font-bold text-pink-700 mb-2">Blooming Decor</h3>
+                    <p class="text-sm">Help decorate and manage the café to make every day bloom with joy!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/90 border-t border-gray-100 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            <p>&copy; 2025 Flora Sweet Café | Bloom with Joy!</p>
+            <div class="mt-2 flex justify-center space-x-4">
+                <span class="text-flora-text">Discord Invite Code: aPNa9eZMdC</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

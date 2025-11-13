@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Flora Sweet Café 🌸 | About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flora-pink': '#FFC0CB', // Light pink for accent
+                        'flora-green': '#A9E4A1', // Soft green for secondary accent
+                        'flora-bg': '#FFF5F8', // Very light pink background
+                        'flora-text': '#4B5563', // Dark text for readability
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Garamond', 'serif'], // A fancier font for titles
+                    },
+                    boxShadow: {
+                        'petal': '0 4px 12px rgba(255, 192, 203, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.flora-bg');
+            color: theme('colors.flora-text');
+        }
+        .nav-link {
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            color: theme('colors.flora-pink');
+            transform: translateY(-2px);
+            text-shadow: 0 1px 4px theme('colors.flora-pink');
+        }
+        .page-content {
+            min-height: calc(100vh - 128px);
+        }
+    </style>
+</head>
+<body class="selection:bg-flora-pink selection:text-white">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 sticky top-0 z-10 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl">🌸</span>
+                <h1 class="text-2xl font-display font-bold text-pink-600 tracking-wider">
+                    Flora Sweet Café
+                </h1>
+            </div>
+            <nav class="flex space-x-6 sm:space-x-8 text-lg font-medium">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-pink-600">Home</a>
+                <a href="about.html" class="nav-link text-pink-600 font-bold">About</a>
+                <a href="staff.html" class="nav-link text-gray-700 hover:text-pink-600">Staff</a>
+                <a href="links.html" class="nav-link text-gray-700 hover:text-pink-600">Links</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area: About -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 page-content">
+        <section class="bg-white p-8 rounded-xl shadow-petal max-w-4xl mx-auto">
+            <h2 class="text-4xl font-display font-bold text-pink-600 mb-6 border-b pb-3 border-flora-pink">
+                Our Story
+            </h2>
+            <p class="text-lg leading-relaxed mb-6">
+                Flora Sweet Café was founded on the idea that every Roblox user deserves a place to relax, be creative, and make friends. It's more than just a game—it's a community dedicated to kindness, cooperation, and the joy of serving others. Our environment is designed to be tranquil and welcoming, a perfect escape from the hustle and bustle of the digital world.
+            </p>
+
+            <h3 class="text-2xl font-bold text-green-700 mb-4 mt-8">What We Offer</h3>
+            <ul class="space-y-3 list-none p-0">
+                <li class="flex items-start">
+                    <span class="mr-3 text-pink-500 font-bold text-xl">✓</span>
+                    <div>
+                        <strong class="text-gray-700">Cozy Atmosphere:</strong> A beautifully crafted café map focused on floral and pastel aesthetics.
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-pink-500 font-bold text-xl">✓</span>
+                    <div>
+                        <strong class="text-gray-700">Teamwork:</strong> Collaborative gameplay where staff work together to fulfill customer orders.
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-pink-500 font-bold text-xl">✓</span>
+                    <div>
+                        <strong class="text-gray-700">Training & HR:</strong> Dedicated training sessions and a robust human resources system to help staff grow.
+                    </div>
+                </li>
+            </ul>
+
+            <div class="mt-10 p-6 bg-flora-green/20 border-l-4 border-flora-green rounded">
+                <p class="italic text-lg text-gray-700">
+                    "Relax, chat, and enjoy the peaceful Flora Sweet Café experience — where every day blooms with joy!"
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/90 border-t border-gray-100 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            <p>&copy; 2025 Flora Sweet Café | Bloom with Joy!</p>
+            <div class="mt-2 flex justify-center space-x-4">
+                <span class="text-flora-text">Discord: aPNa9eZMdC</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
